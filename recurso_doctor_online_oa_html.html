@@ -1,0 +1,260 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); }
+
+.header {
+  background: #185FA5;
+  color: #E6F1FB;
+  padding: 1.5rem 1.5rem 1rem;
+  border-radius: var(--border-radius-lg);
+  margin-bottom: 1.5rem;
+}
+.header-top { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+.header h1 { font-size: 22px; font-weight: 500; color: #E6F1FB; }
+.header p { font-size: 13px; color: #85B7EB; }
+.badge { background: #0C447C; color: #B5D4F4; font-size: 11px; padding: 3px 10px; border-radius: 20px; font-weight: 500; }
+
+.section-label {
+  font-size: 11px; font-weight: 500; color: var(--color-text-tertiary);
+  text-transform: uppercase; letter-spacing: 0.08em;
+  margin-bottom: 10px;
+}
+
+.patients-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin-bottom: 1.5rem;
+}
+
+.patient-card {
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-lg);
+  padding: 1rem;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  text-align: center;
+}
+.patient-card:hover { border-color: var(--color-border-secondary); background: var(--color-background-secondary); }
+.patient-card.active { border: 2px solid #378ADD; background: #E6F1FB; }
+
+.patient-avatar {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px;
+  margin: 0 auto 10px;
+}
+.patient-name { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px; }
+.patient-age { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 8px; }
+.symptom-pill {
+  display: inline-block;
+  background: var(--color-background-secondary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: 20px;
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  padding: 3px 8px;
+}
+
+.case-panel {
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-lg);
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+  display: none;
+}
+.case-panel.visible { display: block; }
+
+.case-header { display: flex; align-items: center; gap: 12px; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 0.5px solid var(--color-border-tertiary); }
+.case-avatar { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+.case-title { font-size: 15px; font-weight: 500; color: var(--color-text-primary); }
+.case-sub { font-size: 13px; color: var(--color-text-secondary); }
+
+.speech-bubble {
+  background: #E6F1FB;
+  border: 0.5px solid #B5D4F4;
+  border-radius: 0 var(--border-radius-lg) var(--border-radius-lg) var(--border-radius-lg);
+  padding: 0.75rem 1rem;
+  font-size: 15px;
+  color: #0C447C;
+  font-weight: 500;
+  margin-bottom: 1rem;
+  display: inline-block;
+}
+
+.advice-label { font-size: 13px; color: var(--color-text-secondary); margin-bottom: 8px; }
+.advice-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1rem; }
+.chip {
+  background: var(--color-background-secondary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: 20px;
+  font-size: 12px;
+  color: var(--color-text-primary);
+  padding: 5px 12px;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+}
+.chip:hover { background: #E1F5EE; border-color: #5DCAA5; color: #085041; }
+.chip.selected { background: #E1F5EE; border-color: #1D9E75; color: #085041; font-weight: 500; }
+
+.prompt-box {
+  background: var(--color-background-secondary);
+  border-radius: var(--border-radius-md);
+  padding: 0.875rem 1rem;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  border-left: 3px solid #1D9E75;
+  border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0;
+  margin-top: 0.5rem;
+}
+.prompt-box strong { color: #085041; display: block; margin-bottom: 4px; font-size: 13px; font-weight: 500; }
+
+.challenge-card {
+  background: var(--color-background-secondary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-lg);
+  padding: 1.25rem;
+}
+.challenge-header { display: flex; align-items: center; gap: 10px; margin-bottom: 0.75rem; }
+.challenge-icon { font-size: 20px; color: #BA7517; }
+.challenge-title { font-size: 15px; font-weight: 500; color: var(--color-text-primary); }
+.challenge-text { font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; }
+.progress-row { display: flex; align-items: center; gap: 10px; margin-top: 1rem; }
+.progress-bar { flex: 1; height: 4px; background: var(--color-border-tertiary); border-radius: 2px; overflow: hidden; }
+.progress-fill { height: 100%; background: #1D9E75; border-radius: 2px; transition: width 0.4s; }
+.progress-label { font-size: 12px; color: var(--color-text-secondary); min-width: 60px; text-align: right; }
+</style>
+
+<h2 class="sr-only">Doctor Online – interactive speaking activity for English learners about giving health advice</h2>
+
+<div class="header">
+  <div class="header-top">
+    <i class="ti ti-stethoscope" aria-hidden="true" style="font-size:22px;"></i>
+    <h1>Doctor Online</h1>
+    <span class="badge">Alive! 7 – Unit 4</span>
+  </div>
+  <p>Choose a patient, read the symptoms, and give your best advice out loud!</p>
+</div>
+
+<div class="section-label">Choose your patient</div>
+<div class="patients-grid" id="patientsGrid"></div>
+
+<div class="case-panel" id="casePanel">
+  <div class="case-header">
+    <div class="case-avatar" id="caseAvatar"></div>
+    <div>
+      <div class="case-title" id="caseName"></div>
+      <div class="case-sub" id="caseAge"></div>
+    </div>
+  </div>
+  <div class="speech-bubble" id="caseSymptom"></div>
+  <div class="advice-label">Tap the advice you would give — then say it out loud!</div>
+  <div class="advice-chips" id="adviceChips"></div>
+  <div class="prompt-box">
+    <strong>Your turn to speak</strong>
+    Say your advice aloud to your partner: <span id="promptText" style="font-style:italic; color: var(--color-text-primary);"></span>
+  </div>
+</div>
+
+<div class="challenge-card">
+  <div class="challenge-header">
+    <i class="ti ti-microphone" class="challenge-icon" aria-hidden="true" style="font-size:20px; color:#BA7517;"></i>
+    <span class="challenge-title">Speaking challenge</span>
+  </div>
+  <div class="challenge-text">
+    Pick any patient and record a 30-second audio giving all your advice. Use: <em>"You have... You should... You should also..."</em>
+  </div>
+  <div class="progress-row">
+    <span style="font-size:12px; color:var(--color-text-secondary);">Patients seen</span>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    <span class="progress-label" id="progressLabel">0 / 4</span>
+  </div>
+</div>
+
+<script>
+const patients = [
+  {
+    name: "Lucas", age: "12 years old", emoji: "😟",
+    bg: "#E6F1FB", symptom: "I have a headache.",
+    advice: ["You should drink more water.", "You should rest.", "You should avoid screens.", "You should take some medicine."]
+  },
+  {
+    name: "Sofia", age: "11 years old", emoji: "🤧",
+    bg: "#E1F5EE", symptom: "I have a sore throat.",
+    advice: ["You should drink warm tea.", "You should not talk too much.", "You should see a doctor.", "You should stay home."]
+  },
+  {
+    name: "Miguel", age: "13 years old", emoji: "🤢",
+    bg: "#FAEEDA", symptom: "I have a stomachache.",
+    advice: ["You should drink water.", "You should not eat heavy food.", "You should lie down and rest.", "You should see a doctor."]
+  },
+  {
+    name: "Ana", age: "12 years old", emoji: "🤒",
+    bg: "#FCEBEB", symptom: "I have a fever.",
+    advice: ["You should drink lots of fluids.", "You should stay in bed.", "You should take some medicine.", "You should see a doctor immediately."]
+  }
+];
+
+let seen = new Set();
+let activeIdx = null;
+
+function render() {
+  const grid = document.getElementById('patientsGrid');
+  grid.innerHTML = '';
+  patients.forEach((p, i) => {
+    const card = document.createElement('div');
+    card.className = 'patient-card' + (activeIdx === i ? ' active' : '');
+    card.innerHTML = `
+      <div class="patient-avatar" style="background:${p.bg}">${p.emoji}</div>
+      <div class="patient-name">${p.name}</div>
+      <div class="patient-age">${p.age}</div>
+      <span class="symptom-pill">${seen.has(i) ? 'Seen' : 'Tap to open'}</span>
+    `;
+    card.onclick = () => openCase(i);
+    grid.appendChild(card);
+  });
+}
+
+function openCase(i) {
+  activeIdx = i;
+  seen.add(i);
+  const p = patients[i];
+
+  document.getElementById('caseAvatar').textContent = p.emoji;
+  document.getElementById('caseAvatar').style.background = p.bg;
+  document.getElementById('caseName').textContent = p.name;
+  document.getElementById('caseAge').textContent = p.age;
+  document.getElementById('caseSymptom').textContent = p.symptom;
+  document.getElementById('promptText').textContent = '';
+
+  const chips = document.getElementById('adviceChips');
+  chips.innerHTML = '';
+  p.advice.forEach(a => {
+    const c = document.createElement('div');
+    c.className = 'chip';
+    c.textContent = a;
+    c.onclick = () => {
+      chips.querySelectorAll('.chip').forEach(x => x.classList.remove('selected'));
+      c.classList.add('selected');
+      document.getElementById('promptText').textContent = a;
+    };
+    chips.appendChild(c);
+  });
+
+  document.getElementById('casePanel').classList.add('visible');
+  updateProgress();
+  render();
+}
+
+function updateProgress() {
+  const pct = (seen.size / 4) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = seen.size + ' / 4';
+}
+
+render();
+</script>
